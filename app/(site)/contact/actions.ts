@@ -30,6 +30,8 @@ export async function sendMessage(_prev: ContactState, form: FormData): Promise<
 
   try {
     await client.withConfig({ token }).create({
+      // A dotted id keeps the message private: public datasets never serve "path" documents without a token.
+      _id: `inbox.${crypto.randomUUID()}`,
       _type: "message",
       ...data,
       subject: data.subject || "(no subject)",

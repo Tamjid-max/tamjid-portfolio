@@ -153,7 +153,7 @@ const education = defineType({
   fields: [
     defineField({ name: "degree", type: "string", validation: (r) => r.required() }),
     defineField({ name: "field", title: "Field / group", type: "string" }),
-    defineField({ name: "institution", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "institution", type: "string" }),
     defineField({ name: "location", type: "string" }),
     ...dateRangeFields(false),
     defineField({ name: "expected", title: "End date is expected", type: "boolean", initialValue: false }),
@@ -319,7 +319,7 @@ const timelineDoc = (name: string, title: string, icon: typeof CaseIcon, roleTit
           ]
         : []),
       defineField({ name: "location", type: "string" }),
-      ...dateRangeFields(true),
+      ...dateRangeFields(false),
       defineField({ name: "description", type: "text", rows: 3 }),
       defineField({ name: "highlights", type: "array", of: [{ type: "string" }] }),
       urlField("url", "Organization link"),

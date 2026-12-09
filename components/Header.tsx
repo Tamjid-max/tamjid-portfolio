@@ -54,9 +54,12 @@ export function Header({ name }: { name: string }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="font-serif text-xl tracking-tight text-ink">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="group relative font-serif text-xl tracking-tight text-ink">
           {name}
+          <svg aria-hidden viewBox="0 0 120 8" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2 w-full text-accent/60 transition-colors group-hover:text-peach">
+            <path d="M1 5c20-4 40-4 60-1s40 2 58-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -98,7 +101,7 @@ export function Header({ name }: { name: string }) {
           </div>
           <Link
             href="/contact"
-            className="ml-3 rounded-full border border-ink/80 px-4 py-1.5 text-[0.85rem] text-ink transition-colors hover:bg-ink hover:text-bg"
+            className="ml-3 rounded-full bg-peach px-4 py-1.5 text-[0.85rem] font-semibold text-[#1c2340] shadow-sm transition-transform hover:-translate-y-0.5"
           >
             Contact
           </Link>

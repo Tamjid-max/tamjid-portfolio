@@ -39,7 +39,7 @@ export default async function AboutPage() {
 
         <aside className="space-y-6 md:pt-1">
           {profile?.photo?.url && (
-            <SanityImg image={profile.photo} sizes="256px" className="aspect-[4/5] w-full max-w-64 rounded-lg border border-line object-cover" />
+            <SanityImg image={profile.photo} sizes="256px" className="aspect-[4/5] w-full max-w-64 rounded-2xl border border-line object-cover" />
           )}
           <dl className="space-y-4 text-sm">
             {profile?.affiliation && (

@@ -11,7 +11,7 @@ export function ContactForm() {
 
   if (state.ok) {
     return (
-      <p role="status" className="rounded-lg border border-line bg-accent-soft p-6 text-accent">
+      <p role="status" className="rounded-2xl border border-line bg-accent-soft p-6 text-accent">
         {state.message}
       </p>
     );

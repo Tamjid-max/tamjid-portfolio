@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Figtree, Geist_Mono, Young_Serif } from "next/font/google";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { settingsQuery } from "@/sanity/lib/queries";
 import { siteUrl } from "@/sanity/env";
 import "./globals.css";
 
-const body = Geist({ variable: "--font-body", subsets: ["latin"] });
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 const code = Geist_Mono({ variable: "--font-code", subsets: ["latin"] });
-const display = Newsreader({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"] });
+const display = Young_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await sanityFetch(settingsQuery);
@@ -33,8 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1114" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f5fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1220" },
   ],
 };
 

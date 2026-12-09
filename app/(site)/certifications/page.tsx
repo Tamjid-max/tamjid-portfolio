@@ -15,7 +15,7 @@ export default async function CertificationsPage() {
         {items?.length ? (
           <ul className="grid gap-4 sm:grid-cols-2">
             {items.map((c) => (
-              <li key={c._id} className="flex flex-col rounded-lg border border-line bg-surface p-5">
+              <li key={c._id} className="flex flex-col rounded-2xl border border-line bg-surface p-5">
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">{formatMonth(c.issueDate)}</p>
                 <h2 className="mt-2 font-serif text-lg leading-snug text-ink">{c.name}</h2>
                 <p className="mt-0.5 text-sm text-muted">{c.issuer}</p>

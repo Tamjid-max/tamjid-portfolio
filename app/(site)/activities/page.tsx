@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { activitiesQuery } from "@/sanity/lib/queries";
 import { Container, Empty, ExternalLink, PageHeader, SanityImg, TimelineItem } from "@/components/ui";
-import { formatMonth } from "@/lib/format";
+import { formatRange } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Activities", alternates: { canonical: "/activities" } };
 
@@ -15,7 +15,7 @@ export default async function ActivitiesPage() {
         {items?.length ? (
           <ol>
             {items.map((a) => (
-              <TimelineItem key={a._id} meta={formatMonth(a.date)}>
+              <TimelineItem key={a._id} meta={formatRange(a.date, a.date)}>
                 <div className="flex gap-5">
                   <div className="flex-1">
                     <h2 className="font-serif text-xl leading-snug text-ink">{a.title}</h2>

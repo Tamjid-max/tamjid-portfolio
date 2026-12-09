@@ -16,7 +16,7 @@ type Card = {
 export function WorkCard({ item, base, label }: { item: Card; base: "/research" | "/projects"; label?: string | null }) {
   const href = item.slug ? `${base}/${item.slug}` : base;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-ink/30">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-14px_rgb(30_40_90/0.3)]">
       {item.coverImage?.url && (
         <div className="aspect-[16/9] overflow-hidden border-b border-line bg-accent-soft">
           <SanityImg

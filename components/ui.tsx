@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 export type Img = { alt?: string | null; url?: string | null; lqip?: string | null; width?: number | null; height?: number | null } | null | undefined;
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`w-full ${className}`}>{children}</div>;
 }
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: ReactNode }) {

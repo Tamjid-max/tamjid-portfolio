@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { allNav } from "@/lib/nav";
-import { Container } from "./ui";
 
 type Social = { platform: string | null; url: string | null };
 
 export function Footer({ name, socials, note, year }: { name: string; socials: Social[]; note?: string | null; year: number }) {
   return (
     <footer className="mt-24 border-t border-line">
-      <Container className="grid gap-10 py-12 sm:grid-cols-[1.2fr_2fr]">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 sm:grid-cols-[1.2fr_2fr] sm:px-8">
         <div>
           <p className="font-serif text-lg text-ink">{name}</p>
           {note && <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">{note}</p>}
@@ -34,13 +33,10 @@ export function Footer({ name, socials, note, year }: { name: string; socials: S
             ))}
           </ul>
         </nav>
-      </Container>
-      <Container className="flex flex-wrap justify-between gap-2 border-t border-line py-6 font-mono text-xs text-muted">
-        <span>
-          © {year} {name}
-        </span>
-        <span>Built with Next.js &amp; Sanity</span>
-      </Container>
+      </div>
+      <p className="mx-auto w-full max-w-7xl border-t border-line px-5 py-6 text-xs text-muted sm:px-8">
+        © {year} {name}
+      </p>
     </footer>
   );
 }

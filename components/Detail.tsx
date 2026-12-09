@@ -36,7 +36,7 @@ export function Detail(p: Props) {
 
       {p.coverImage?.url && (
         <Container className="mt-10 max-w-5xl">
-          <SanityImg image={p.coverImage} priority sizes="(min-width: 1024px) 960px, 100vw" className="w-full rounded-lg border border-line" />
+          <SanityImg image={p.coverImage} priority sizes="(min-width: 1024px) 960px, 100vw" className="w-full rounded-2xl border border-line" />
         </Container>
       )}
 
@@ -45,7 +45,7 @@ export function Detail(p: Props) {
           {p.metrics?.length ? (
             <dl className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {p.metrics.map((m) => (
-                <div key={m._key} className="rounded-lg border border-line bg-surface p-4">
+                <div key={m._key} className="rounded-2xl border border-line bg-surface p-4">
                   <dd className="font-serif text-3xl text-ink">{m.value}</dd>
                   <dt className="mt-1 text-sm text-muted">{m.label}</dt>
                 </div>
@@ -105,7 +105,7 @@ export function DetailSkeleton() {
       <div className="mt-10 h-10 w-3/4 rounded bg-line" />
       <div className="mt-6 h-4 w-full rounded bg-line" />
       <div className="mt-3 h-4 w-5/6 rounded bg-line" />
-      <div className="mt-12 aspect-[16/9] w-full rounded-lg bg-line" />
+      <div className="mt-12 aspect-[16/9] w-full rounded-2xl bg-line" />
     </Container>
   );
 }

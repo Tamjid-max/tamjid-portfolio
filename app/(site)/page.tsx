@@ -2,24 +2,32 @@ import Link from "next/link";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { homeQuery, profileQuery } from "@/sanity/lib/queries";
 import { AchievementItem, PublicationItem, WorkCard } from "@/components/cards";
-import { Container, SanityImg, SectionHeading } from "@/components/ui";
+import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
+import { HeroOrb } from "@/components/HeroOrb";
 import { formatMonth } from "@/lib/format";
 
 export default async function HomePage() {
   const [profile, home] = await Promise.all([sanityFetch(profileQuery), sanityFetch(homeQuery)]);
   const name = profile?.name || "Tamjid Tahmid";
   const edu = home?.education;
-  const socials = (profile?.socialLinks || []).filter((s) => s.url);
+  const firstName = name.split(/\s+/)[0];
 
   return (
     <>
-      <Container className="grid items-center gap-12 pt-16 pb-20 sm:pt-24 md:grid-cols-[1fr_17rem] lg:grid-cols-[1fr_20rem] lg:gap-20">
+      <Container className="grid items-center pt-6 pb-16 sm:pt-10 lg:pt-4 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-6">
         <Reveal>
-          {profile?.affiliation && <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-accent">{profile.affiliation}</p>}
-          <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-ink sm:text-6xl">{name}</h1>
-          {profile?.headline && <p className="mt-5 max-w-2xl text-xl leading-snug text-ink/85 sm:text-2xl">{profile.headline}</p>}
-          {profile?.shortBio && <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-muted">{profile.shortBio}</p>}
+          <h1 className="font-serif text-5xl leading-[1.08] text-ink sm:text-6xl">
+            Hey, I&apos;m{" "}
+            <span className="relative inline-block text-accent">
+              {firstName}
+              <svg aria-hidden viewBox="0 0 200 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-peach">
+                <path d="M2 8c30-6 60-6 95-2s70 4 101-3" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h1>
+          {profile?.headline && <p className="mt-7 max-w-2xl text-xl leading-snug text-ink/85 sm:text-[1.6rem]">{profile.headline}</p>}
+          {profile?.shortBio && <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-muted">{profile.shortBio}</p>}
           {profile?.seeking && (
             <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm text-accent">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -27,36 +35,25 @@ export default async function HomePage() {
             </p>
           )}
           <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/research" className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg shadow-sm transition-transform hover:-translate-y-0.5">
+              Explore my research
+            </Link>
+            <Link href="/contact" className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5">
+              Get in touch
+            </Link>
             {profile?.cvUrl && (
-              <a href={`${profile.cvUrl}?dl=Tamjid-Tahmid-CV.pdf`} className="rounded-full bg-ink px-5 py-2.5 text-sm text-bg transition-opacity hover:opacity-85">
+              <a href={`${profile.cvUrl}?dl=Tamjid-Tahmid-CV.pdf`} className="px-2 py-2.5 text-sm font-semibold text-accent underline-offset-4 hover:underline">
                 Download CV
               </a>
             )}
-            <Link href="/contact" className="rounded-full border border-line px-5 py-2.5 text-sm text-ink transition-colors hover:border-ink">
-              Get in touch
-            </Link>
-            {socials.map((s) => (
-              <a key={s.url} href={s.url!} target="_blank" rel="noopener noreferrer me" className="px-2 py-2.5 text-sm text-muted hover:text-accent">
-                {s.platform}
-              </a>
-            ))}
           </div>
         </Reveal>
-        {profile?.photo?.url && (
-          <Reveal delay={0.1} className="order-first md:order-none">
-            <SanityImg
-              image={profile.photo}
-              priority
-              sizes="(min-width: 1024px) 320px, (min-width: 768px) 272px, 200px"
-              className="aspect-[4/5] w-48 rounded-lg border border-line object-cover md:w-full"
-            />
-          </Reveal>
-        )}
+        <HeroOrb className="hidden w-full xl:block" />
       </Container>
 
       {(profile?.researchInterests?.length || edu) && (
         <Container className="pb-20">
-          <Reveal className="grid gap-10 rounded-lg border border-line bg-surface p-6 sm:p-8 md:grid-cols-[1fr_1.4fr]">
+          <Reveal className="grid gap-10 rounded-3xl bg-surface p-6 shadow-[0_1px_0_var(--line),0_8px_30px_-12px_rgb(30_40_90/0.15)] sm:p-8 md:grid-cols-[1fr_1.4fr]">
             {edu && (
               <div>
                 <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Education</h2>
@@ -92,7 +89,7 @@ export default async function HomePage() {
       {home?.research?.length ? (
         <Container className="pb-20">
           <SectionHeading title="Selected research" href="/research" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {home.research.map((r, i) => (
               <Reveal key={r._id} delay={i * 0.05}>
                 <WorkCard item={r} base="/research" label={r.status} />
@@ -105,7 +102,7 @@ export default async function HomePage() {
       {home?.projects?.length ? (
         <Container className="pb-20">
           <SectionHeading title="Projects" href="/projects" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {home.projects.map((p, i) => (
               <Reveal key={p._id} delay={i * 0.05}>
                 <WorkCard item={p} base="/projects" label={p.category} />

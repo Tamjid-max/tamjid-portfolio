@@ -258,7 +258,7 @@ export default async function HomePage() {
             {home.journey.map((j, i) => (
               <Reveal key={j._id} delay={(i % 4) * 0.05} className="relative sm:border-t sm:border-line sm:pt-5">
                 <span aria-hidden className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full bg-peach sm:-top-[5px] sm:left-0" />
-                <p className="font-mono text-xs text-accent">{formatRange(j.startDate, j.startDate)}</p>
+                <p className="font-mono text-xs text-accent">{formatRange(j.startDate, j.endDate, j.expected)}</p>
                 <p className="mt-1.5 font-semibold leading-snug text-ink">{j.title}</p>
                 <p className="mt-0.5 text-sm text-muted">{j.org}</p>
               </Reveal>

@@ -15,7 +15,7 @@ export default async function PagesLayout({ children }: { children: React.ReactN
           location: profile?.location,
           email: profile?.email,
           cvUrl: profile?.cvUrl,
-          photo: profile?.photo,
+          photo: profile?.heroPortrait?.url ? profile.heroPortrait : profile?.photo,
           socials: (profile?.socialLinks || []).filter((s) => s.url),
         }}
       />

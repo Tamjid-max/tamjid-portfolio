@@ -6,15 +6,15 @@ import { homeQuery, profileQuery } from "@/sanity/lib/queries";
 import { AchievementItem, PublicationItem, WorkCard } from "@/components/cards";
 import { SanityImg, Tags } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { HalftonePortrait } from "@/components/HalftonePortrait";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { formatRange } from "@/lib/format";
 
-const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+const wrap = "w-full";
 const card = "rounded-3xl bg-surface shadow-[0_1px_0_var(--line),0_8px_30px_-12px_rgb(30_40_90/0.15)]";
 
 function Section({ n, label, title, href, linkLabel = "View all", children }: { n: number; label: string; title: string; href?: string; linkLabel?: string; children: ReactNode }) {
   return (
-    <section className={`${wrap} py-14 sm:py-20`}>
+    <section className={`${wrap} py-12 sm:py-16`}>
       <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
@@ -54,7 +54,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className={`${wrap} relative grid items-center gap-10 pt-8 pb-10 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.05fr_0.95fr] lg:py-6`}>
+      <section className={`${wrap} relative grid items-center gap-10 pt-8 pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:pt-2 lg:pb-16`}>
         <Reveal className="order-2 lg:order-1">
           {profile?.tagline && (
             <p className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-muted">
@@ -62,7 +62,7 @@ export default async function HomePage() {
               {profile.tagline}
             </p>
           )}
-          <h1 className="font-serif text-5xl leading-[1.05] text-ink sm:text-7xl">
+          <h1 className="font-serif text-5xl leading-[1.05] text-ink sm:text-6xl">
             Hey, I&apos;m{" "}
             <span className="relative inline-block text-accent">
               {firstName}
@@ -93,19 +93,11 @@ export default async function HomePage() {
           </div>
         </Reveal>
 
-        <div className="relative order-1 mx-auto w-full max-w-[19rem] sm:max-w-sm lg:order-2 lg:max-w-md">
-          {portrait?.url ? (
-            <HalftonePortrait src={portrait.url} alt={portrait.alt || `Portrait of ${name}`} cutout={Boolean(profile?.heroPortrait?.url)} />
-          ) : (
-            <div className="aspect-[4/5] rounded-full bg-accent-soft" />
-          )}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-2 hidden justify-between font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted lg:flex">
-            {profile?.location && <span>Based in {profile.location}</span>}
-            {profile?.affiliation && <span className="text-right">{profile.affiliation.replace(/ University.*/, "")} · EEE</span>}
-          </div>
+        <div className="relative order-1 mx-auto w-full max-w-[17rem] sm:max-w-xs lg:order-2 lg:max-w-sm">
+          {portrait?.url ? <HeroPhoto image={portrait} cutout={Boolean(profile?.heroPortrait?.url)} name={name} /> : null}
         </div>
 
-        <a href="#overview" className="absolute bottom-4 left-5 hidden items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted hover:text-accent sm:left-8 lg:flex">
+        <a href="#overview" className="absolute bottom-2 left-0 hidden items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted hover:text-accent lg:flex">
           <ArrowDown aria-hidden className="h-3.5 w-3.5 animate-bounce" /> Scroll to discover
         </a>
       </section>

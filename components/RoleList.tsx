@@ -13,6 +13,7 @@ type Role = {
   description: string | null;
   highlights: string[] | null;
   url: string | null;
+  links?: { _key: string; label: string | null; url: string | null }[] | null;
   logo?: Img;
 };
 
@@ -33,9 +34,10 @@ export function RoleList({ items, empty }: { items: Role[] | null; empty: string
               </p>
               {r.description && <p className="mt-3 leading-relaxed text-ink/90">{r.description}</p>}
               <Bullets items={r.highlights} />
-              {r.url && (
-                <div className="mt-3">
-                  <ExternalLink href={r.url}>Website</ExternalLink>
+              {(r.url || r.links?.length) && (
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                  {r.url && <ExternalLink href={r.url}>Website</ExternalLink>}
+                  {r.links?.map((l) => l.url && <ExternalLink key={l._key} href={l.url}>{l.label || "Link"}</ExternalLink>)}
                 </div>
               )}
             </div>

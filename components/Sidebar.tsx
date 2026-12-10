@@ -40,7 +40,7 @@ export function Sidebar({ p }: { p: SidebarProfile }) {
         <div className="relative w-fit shrink-0">
           <span aria-hidden className="absolute -inset-1.5 rounded-full border-2 border-dashed border-peach/70" />
           {p.photo?.url ? (
-            <SanityImg image={p.photo} priority sizes="160px" className="relative aspect-square w-20 rounded-full object-cover lg:w-36" />
+            <SanityImg image={p.photo} priority sizes="160px" className="photo-grade relative aspect-square w-20 rounded-full bg-accent-soft object-cover object-top lg:w-36" />
           ) : (
             <span className="relative grid aspect-square w-20 place-items-center rounded-full bg-accent font-serif text-2xl text-bg lg:w-36 lg:text-5xl">
               {initials}

@@ -100,3 +100,32 @@ body {
   color: var(--muted);
   font-style: italic;
 }
+
+/* Portrait colour grade: warm and crisp on light, cool with an accent rim glow on dark. */
+.photo-grade {
+  filter: contrast(1.06) saturate(0.95) sepia(0.06) brightness(1.02);
+  transition: filter 0.4s ease;
+}
+:root[data-theme="dark"] .photo-grade {
+  filter: contrast(1.1) saturate(0.82) brightness(0.93) hue-rotate(-4deg) drop-shadow(0 0 28px rgb(165 180 247 / 0.28));
+}
+
+/* Hero decoration: faint dot grid fading out from the centre, slowly turning dashed ring. */
+.hero-dots {
+  background-image: radial-gradient(var(--line) 1.4px, transparent 1.4px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(circle at 50% 55%, black 30%, transparent 70%);
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hero-ring {
+  animation: hero-spin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring {
+    animation: none;
+  }
+}

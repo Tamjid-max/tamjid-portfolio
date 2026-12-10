@@ -20,7 +20,7 @@ export const profileQuery = defineQuery(`*[_type == "profile"][0]{
 const RESEARCH_CARD = `_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage${IMG}`;
 const PROJECT_CARD = `_id, title, "slug": slug.current, summary, category, startDate, endDate, technologies, repoUrl, demoUrl, "coverImage": coverImage${IMG}`;
 const PUBLICATION = `_id, title, authors, type, status, venue, year, doi, url, abstract, "pdfUrl": pdf.${FILE}, "research": research->{title, "slug": slug.current}`;
-const TIMELINE = `_id, role, organization, type, location, startDate, endDate, description, highlights, url, "logo": logo${IMG}`;
+const TIMELINE = `_id, role, organization, type, location, startDate, endDate, description, highlights, url, links[]{_key, label, url}, "logo": logo${IMG}`;
 const ACHIEVEMENT = `_id, title, issuer, date, category, description, url, "image": image${IMG}`;
 
 export const homeQuery = defineQuery(`{

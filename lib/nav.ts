@@ -1,18 +1,18 @@
 export const primaryNav = [
   { href: "/about", label: "About" },
-  { href: "/research", label: "Research" },
-  { href: "/publications", label: "Publications" },
+  { href: "/leadership", label: "Leadership" },
   { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
+  { href: "/research", label: "Research" },
+  { href: "/activities", label: "Activities" },
 ];
 
 export const secondaryNav = [
   { href: "/education", label: "Education" },
-  { href: "/leadership", label: "Leadership" },
+  { href: "/experience", label: "Experience" },
+  { href: "/publications", label: "Publications" },
   { href: "/achievements", label: "Achievements" },
   { href: "/certifications", label: "Certifications" },
   { href: "/skills", label: "Technical skills" },
-  { href: "/activities", label: "Activities" },
   { href: "/talks", label: "Talks & workshops" },
 ];
 

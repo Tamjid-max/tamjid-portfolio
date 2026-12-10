@@ -13,7 +13,7 @@ type Role = {
   logo?: Img;
 };
 
-// LinkedIn-style: one card per organization, its positions stacked newest first on a connector line.
+// LinkedIn-style: one card per organization; positions keep the admin "order" (put the latest role first).
 export function LeadershipTimeline({ items }: { items: Role[] | null }) {
   if (!items?.length) return <Empty>Leadership roles will appear here.</Empty>;
   const groups = new Map<string, Role[]>();
@@ -24,7 +24,6 @@ export function LeadershipTimeline({ items }: { items: Role[] | null }) {
   return (
     <div className="space-y-5">
       {[...groups].map(([org, roles], gi) => {
-        roles.sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
         const logo = roles.find((r) => r.logo?.url)?.logo;
         const url = roles.find((r) => r.url)?.url;
         const links = roles.find((r) => r.links?.length)?.links || [];

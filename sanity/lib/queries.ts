@@ -13,7 +13,7 @@ export const profileQuery = defineQuery(`*[_type == "profile"][0]{
   "email": select(showEmail == true => email, null),
   socialLinks[]{platform, url},
   "photo": photo${IMG},
-  "heroPortrait": heroPortrait${IMG}, tagline,
+  "heroPortrait": heroPortrait${IMG}, "heroHotspot": heroPortrait.hotspot{x, y}, tagline,
   "cvUrl": cv.${FILE}
 }`);
 

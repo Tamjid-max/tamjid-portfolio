@@ -7,7 +7,6 @@ import { AchievementItem, PublicationItem, WorkCard } from "@/components/cards";
 import { SanityImg, Tags } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { HeroPhoto } from "@/components/HeroPhoto";
-import { Hobbies } from "@/components/Hobbies";
 import { formatRange } from "@/lib/format";
 
 const wrap = "w-full";
@@ -138,12 +137,6 @@ export default async function HomePage() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-            ) : null}
-            {profile?.hobbies?.length ? (
-              <Reveal delay={0.15} className={`${card} p-6 sm:p-8 lg:col-span-2`}>
-                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Hobbies</h3>
-                <Hobbies items={profile.hobbies} />
               </Reveal>
             ) : null}
           </div>

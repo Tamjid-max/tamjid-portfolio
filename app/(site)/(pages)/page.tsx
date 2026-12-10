@@ -255,19 +255,26 @@ export default async function HomePage() {
       {home?.eduJourney?.length || home?.roleJourney?.length ? (
         <Section n={++n} label="Journey" title="Started with circuits. Kept asking why.">
           {[
-            { label: "Education", items: home?.eduJourney || [] },
-            { label: "Leadership & activities", items: home?.roleJourney || [] },
+            { label: "Education", items: (home?.eduJourney || []) as JourneyItem[] },
+            { label: "Leadership & activities", items: (home?.roleJourney || []) as JourneyItem[] },
           ].map((track) =>
             track.items.length ? (
               <div key={track.label} className="mt-10 first:mt-0">
                 <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-muted">{track.label}</h3>
                 <ol className="relative grid gap-6 border-l border-line pl-6 sm:grid-cols-2 sm:border-l-0 sm:pl-0 lg:grid-cols-4">
-                  {track.items.map((j, i) => (
-                    <Reveal key={j._id} delay={(i % 4) * 0.05} className="relative sm:border-t sm:border-line sm:pt-5">
+                  {byYear(track.items).map(([year, items], i) => (
+                    <Reveal key={year} delay={(i % 4) * 0.05} className="relative sm:border-t sm:border-line sm:pt-5">
                       <span aria-hidden className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full bg-peach sm:-top-[5px] sm:left-0" />
-                      <p className="font-mono text-xs text-accent">{formatRange(j.startDate, j.endDate, "expected" in j ? j.expected : null)}</p>
-                      <p className="mt-1.5 font-semibold leading-snug text-ink">{j.title}</p>
-                      {"org" in j && j.org && <p className="mt-0.5 text-sm text-muted">{j.org}</p>}
+                      <p className="font-serif text-2xl text-accent">{year}</p>
+                      <ul className="mt-3 space-y-4">
+                        {items.map((j) => (
+                          <li key={j._id}>
+                            <p className="font-semibold leading-snug text-ink">{j.title}</p>
+                            {j.org && <p className="mt-0.5 text-sm text-muted">{j.org}</p>}
+                            <p className="mt-0.5 font-mono text-xs text-muted">{formatRange(j.startDate, j.endDate, j.expected)}</p>
+                          </li>
+                        ))}
+                      </ul>
                     </Reveal>
                   ))}
                 </ol>
@@ -300,4 +307,16 @@ export default async function HomePage() {
       </section>
     </>
   );
+}
+
+type JourneyItem = { _id: string; title: string | null; org?: string | null; startDate: string | null; endDate: string | null; expected?: boolean | null };
+
+// Groups timeline entries by start year so several roles from one year sit together.
+function byYear<T extends { startDate: string | null }>(items: T[]) {
+  const m = new Map<string, T[]>();
+  for (const it of items) {
+    const y = it.startDate?.slice(0, 4) || "—";
+    m.set(y, [...(m.get(y) || []), it]);
+  }
+  return [...m];
 }

@@ -1,3 +1,4 @@
+import { Hobbies } from "@/components/Hobbies";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -33,6 +34,13 @@ export default async function AboutPage() {
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {profile?.hobbies?.length ? (
+            <section className="mt-14">
+              <h2 className="mb-2 font-serif text-2xl text-ink">Hobbies</h2>
+              <Hobbies items={profile.hobbies} />
             </section>
           ) : null}
         </div>

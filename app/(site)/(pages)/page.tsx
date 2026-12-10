@@ -7,6 +7,7 @@ import { AchievementItem, PublicationItem, WorkCard } from "@/components/cards";
 import { SanityImg, Tags } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { HeroPhoto } from "@/components/HeroPhoto";
+import { Hobbies } from "@/components/Hobbies";
 import { formatRange } from "@/lib/format";
 
 const wrap = "w-full";
@@ -41,14 +42,12 @@ export default async function HomePage() {
   const portrait = profile?.heroPortrait?.url ? profile.heroPortrait : profile?.photo;
   const lead = home?.research?.[0];
   const counts = home?.counts;
-  const schoolGpa = home?.results?.find((r) => /^GPA\b/.test(r.result || ""))?.result?.match(/\d+(\.\d+)?/)?.[0];
   let n = 0;
 
   const stats = [
     counts?.projects ? { value: counts.projects, label: "Engineering projects" } : null,
     counts?.roles ? { value: counts.roles, label: "Leadership & service roles" } : null,
     counts?.activities ? { value: counts.activities, label: "Events & activities" } : null,
-    schoolGpa ? { value: schoolGpa, label: "GPA in HSC & SSC" } : null,
   ].filter(Boolean) as { value: number | string; label: string }[];
 
   return (
@@ -139,6 +138,12 @@ export default async function HomePage() {
                     </li>
                   ))}
                 </ul>
+              </Reveal>
+            ) : null}
+            {profile?.hobbies?.length ? (
+              <Reveal delay={0.15} className={`${card} p-6 sm:p-8 lg:col-span-2`}>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Hobbies</h3>
+                <Hobbies items={profile.hobbies} />
               </Reveal>
             ) : null}
           </div>
@@ -270,17 +275,20 @@ export default async function HomePage() {
       ) : null}
 
       {/* Contact */}
-      <section className={`${wrap} pt-6 pb-4`}>
-        <Reveal className="relative overflow-hidden rounded-3xl bg-accent px-6 py-14 text-center text-bg sm:px-12 sm:py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-70">Let&apos;s talk</p>
+      <section className={`${wrap} relative isolate pt-6 pb-4`}>
+        {/* Soft colour blobs the glass panel refracts. */}
+        <span aria-hidden className="absolute left-[8%] top-[18%] -z-10 h-56 w-56 rounded-full bg-accent opacity-50 blur-3xl" />
+        <span aria-hidden className="absolute bottom-[8%] right-[10%] -z-10 h-64 w-64 rounded-full bg-peach opacity-50 blur-3xl" />
+        <Reveal className="glass relative overflow-hidden rounded-3xl px-6 py-14 text-center text-ink sm:px-12 sm:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Let&apos;s talk</p>
           <h2 className="mx-auto mt-4 max-w-2xl font-serif text-3xl leading-tight sm:text-5xl">Something useful starts with a hello.</h2>
-          <p className="mx-auto mt-4 max-w-lg opacity-80">Research collaborations, graduate opportunities, design or engineering projects — I&apos;d love to hear from you.</p>
+          <p className="mx-auto mt-4 max-w-lg text-muted">Research collaborations, graduate opportunities, design or engineering projects — I&apos;d love to hear from you.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/contact" className="rounded-full bg-peach px-6 py-3 text-sm font-semibold text-[#1c2340] transition-transform hover:-translate-y-0.5">
               Send a message
             </Link>
             {profile?.email && (
-              <a href={`mailto:${profile.email}`} className="rounded-full border border-bg/30 px-6 py-3 text-sm font-semibold transition-colors hover:bg-bg/10">
+              <a href={`mailto:${profile.email}`} className="glass rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5">
                 {profile.email}
               </a>
             )}

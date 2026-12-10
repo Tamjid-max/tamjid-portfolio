@@ -112,6 +112,24 @@ const profile = defineType({
       group: "about",
     }),
     defineField({
+      name: "hobbies",
+      title: "Hobbies",
+      type: "array",
+      group: "about",
+      description: 'Each hobby can list sub-areas, e.g. "Content creation" -> Videography, Photography.',
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "hobby",
+          fields: [
+            defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "items", title: "Sub-areas", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
+          ],
+          preview: { select: { title: "title", items: "items" }, prepare: ({ title, items }) => ({ title, subtitle: (items || []).join(", ") }) },
+        }),
+      ],
+    }),
+    defineField({
       name: "seeking",
       title: "Currently seeking",
       type: "string",

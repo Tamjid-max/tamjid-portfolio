@@ -9,7 +9,7 @@ const BODY = `body[]{..., _type == "image" => {..., "url": asset->url, "width": 
 export const settingsQuery = defineQuery(`*[_type == "siteSettings"][0]{title, description, keywords, footerNote, contactFormEnabled, "ogImage": ogImage${IMG}}`);
 
 export const profileQuery = defineQuery(`*[_type == "profile"][0]{
-  name, headline, affiliation, location, shortBio, bio, researchInterests, seeking,
+  name, headline, affiliation, location, shortBio, bio, researchInterests, hobbies[]{_key, title, items}, seeking,
   "email": select(showEmail == true => email, null),
   socialLinks[]{platform, url},
   "photo": photo${IMG},

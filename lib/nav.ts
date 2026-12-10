@@ -4,6 +4,7 @@ export const primaryNav = [
   { href: "/projects", label: "Projects" },
   { href: "/research", label: "Research" },
   { href: "/activities", label: "Activities" },
+  { href: "/cv", label: "CV" },
 ];
 
 export const secondaryNav = [

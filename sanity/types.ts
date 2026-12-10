@@ -475,6 +475,15 @@ export type Profile = {
     alt?: string;
     _type: "image";
   };
+  heroPortrait?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  tagline?: string;
   cv?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
@@ -740,7 +749,7 @@ export type SettingsQueryResult = {
 
 // Source: sanity/lib/queries.ts
 // Variable: profileQuery
-// Query: *[_type == "profile"][0]{  name, headline, affiliation, location, shortBio, bio, researchInterests, seeking,  "email": select(showEmail == true => email, null),  socialLinks[]{platform, url},  "photo": photo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height},  "cvUrl": cv.asset->url}
+// Query: *[_type == "profile"][0]{  name, headline, affiliation, location, shortBio, bio, researchInterests, seeking,  "email": select(showEmail == true => email, null),  socialLinks[]{platform, url},  "photo": photo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height},  "heroPortrait": heroPortrait{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}, tagline,  "cvUrl": cv.asset->url}
 export type ProfileQueryResult = {
   name: string | null;
   headline: string | null;
@@ -801,12 +810,20 @@ export type ProfileQueryResult = {
     width: number | null;
     height: number | null;
   } | null;
+  heroPortrait: {
+    alt: string | null;
+    url: string | null;
+    lqip: string | null;
+    width: number | null;
+    height: number | null;
+  } | null;
+  tagline: string | null;
   cvUrl: string | null;
 } | null;
 
 // Source: sanity/lib/queries.ts
 // Variable: homeQuery
-// Query: {  "research": *[_type == "research"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "projects": *[_type == "project"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, category, startDate, endDate, technologies, repoUrl, demoUrl, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "publications": *[_type == "publication"] | order(featured desc, year desc)[0...3]{_id, title, authors, type, status, venue, year, doi, url, abstract, "pdfUrl": pdf.asset->url, "research": research->{title, "slug": slug.current}},  "achievements": *[_type == "achievement"] | order(featured desc, date desc)[0...4]{_id, title, issuer, date, category, description, url, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "education": *[_type == "education"] | order(coalesce(order, 9999) asc, startDate desc)[0]{degree, field, institution, endDate, expected}}
+// Query: {  "research": *[_type == "research"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "publications": *[_type == "publication"] | order(coalesce(featured, false) desc, year desc)[0...3]{_id, title, authors, type, status, venue, year, doi, url, abstract, "pdfUrl": pdf.asset->url, "research": research->{title, "slug": slug.current}},  "achievements": *[_type == "achievement"] | order(coalesce(featured, false) desc, date desc)[0...4]{_id, title, issuer, date, category, description, url, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "education": *[_type == "education"] | order(coalesce(order, 9999) asc, startDate desc)[0]{degree, field, institution, endDate, expected},  "projects": *[_type == "project"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...6]{_id, title, "slug": slug.current, summary, category, startDate, endDate, technologies, repoUrl, demoUrl, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "leadership": *[_type == "leadership"] | order(coalesce(order, 9999) asc, startDate desc)[0...4]{_id, role, organization, type, location, startDate, endDate, description, highlights, url, "logo": logo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "activities": *[_type == "activity" && defined(image.asset)] | order(coalesce(order, 9999) asc, date desc)[0...3]{_id, title, organization, role, date, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},  "results": *[_type == "education" && defined(result)] | order(coalesce(order, 9999) asc)[0...3]{degree, result},  "journey": *[_type in ["education", "leadership", "experience"] && defined(startDate)] | order(startDate asc){_id, _type, "title": coalesce(role, degree), "org": coalesce(organization, institution), startDate},  "counts": {    "projects": count(*[_type == "project"]),    "roles": count(*[_type in ["leadership", "experience"]]),    "activities": count(*[_type in ["activity", "talk"]]),    "research": count(*[_type == "research"])  }}
 export type HomeQueryResult = {
   research: Array<{
     _id: string;
@@ -823,34 +840,6 @@ export type HomeQueryResult = {
       _type: "metric";
       _key: string;
     }> | null;
-    coverImage: {
-      alt: string | null;
-      url: string | null;
-      lqip: string | null;
-      width: number | null;
-      height: number | null;
-    } | null;
-  }>;
-  projects: Array<{
-    _id: string;
-    title: string | null;
-    slug: string | null;
-    summary: string | null;
-    category:
-      | "AI / ML"
-      | "Communication"
-      | "Embedded Systems"
-      | "IoT"
-      | "Other"
-      | "Power & Energy"
-      | "Signal Processing"
-      | "Software"
-      | null;
-    startDate: string | null;
-    endDate: string | null;
-    technologies: Array<string> | null;
-    repoUrl: string | null;
-    demoUrl: string | null;
     coverImage: {
       alt: string | null;
       url: string | null;
@@ -913,6 +902,100 @@ export type HomeQueryResult = {
     endDate: string | null;
     expected: boolean | null;
   } | null;
+  projects: Array<{
+    _id: string;
+    title: string | null;
+    slug: string | null;
+    summary: string | null;
+    category:
+      | "AI / ML"
+      | "Communication"
+      | "Embedded Systems"
+      | "IoT"
+      | "Other"
+      | "Power & Energy"
+      | "Signal Processing"
+      | "Software"
+      | null;
+    startDate: string | null;
+    endDate: string | null;
+    technologies: Array<string> | null;
+    repoUrl: string | null;
+    demoUrl: string | null;
+    coverImage: {
+      alt: string | null;
+      url: string | null;
+      lqip: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+  }>;
+  leadership: Array<{
+    _id: string;
+    role: string | null;
+    organization: string | null;
+    type: null;
+    location: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    description: string | null;
+    highlights: Array<string> | null;
+    url: string | null;
+    logo: {
+      alt: string | null;
+      url: string | null;
+      lqip: string | null;
+      width: number | null;
+      height: number | null;
+    } | null;
+  }>;
+  activities: Array<{
+    _id: string;
+    title: string | null;
+    organization: string | null;
+    role: string | null;
+    date: string | null;
+    image: {
+      alt: string | null;
+      url: string | null;
+      lqip: string | null;
+      width: number | null;
+      height: number | null;
+    };
+  }>;
+  results: Array<{
+    degree: string | null;
+    result: string;
+  }>;
+  journey: Array<
+    | {
+        _id: string;
+        _type: "education";
+        title: string | null;
+        org: string | null;
+        startDate: string;
+      }
+    | {
+        _id: string;
+        _type: "experience";
+        title: string | null;
+        org: string | null;
+        startDate: string;
+      }
+    | {
+        _id: string;
+        _type: "leadership";
+        title: string | null;
+        org: string | null;
+        startDate: string;
+      }
+  >;
+  counts: {
+    projects: number;
+    roles: number;
+    activities: number;
+    research: number;
+  };
 };
 
 // Source: sanity/lib/queries.ts
@@ -1410,8 +1493,8 @@ export type SitemapQueryResult = {
 declare global {
   interface SanityQueries {
     '*[_type == "siteSettings"][0]{title, description, keywords, footerNote, contactFormEnabled, "ogImage": ogImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}}': SettingsQueryResult;
-    '*[_type == "profile"][0]{\n  name, headline, affiliation, location, shortBio, bio, researchInterests, seeking,\n  "email": select(showEmail == true => email, null),\n  socialLinks[]{platform, url},\n  "photo": photo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height},\n  "cvUrl": cv.asset->url\n}': ProfileQueryResult;
-    '{\n  "research": *[_type == "research"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "projects": *[_type == "project"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, category, startDate, endDate, technologies, repoUrl, demoUrl, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "publications": *[_type == "publication"] | order(featured desc, year desc)[0...3]{_id, title, authors, type, status, venue, year, doi, url, abstract, "pdfUrl": pdf.asset->url, "research": research->{title, "slug": slug.current}},\n  "achievements": *[_type == "achievement"] | order(featured desc, date desc)[0...4]{_id, title, issuer, date, category, description, url, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "education": *[_type == "education"] | order(coalesce(order, 9999) asc, startDate desc)[0]{degree, field, institution, endDate, expected}\n}': HomeQueryResult;
+    '*[_type == "profile"][0]{\n  name, headline, affiliation, location, shortBio, bio, researchInterests, seeking,\n  "email": select(showEmail == true => email, null),\n  socialLinks[]{platform, url},\n  "photo": photo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height},\n  "heroPortrait": heroPortrait{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}, tagline,\n  "cvUrl": cv.asset->url\n}': ProfileQueryResult;
+    '{\n  "research": *[_type == "research"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...3]{_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "publications": *[_type == "publication"] | order(coalesce(featured, false) desc, year desc)[0...3]{_id, title, authors, type, status, venue, year, doi, url, abstract, "pdfUrl": pdf.asset->url, "research": research->{title, "slug": slug.current}},\n  "achievements": *[_type == "achievement"] | order(coalesce(featured, false) desc, date desc)[0...4]{_id, title, issuer, date, category, description, url, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "education": *[_type == "education"] | order(coalesce(order, 9999) asc, startDate desc)[0]{degree, field, institution, endDate, expected},\n  "projects": *[_type == "project"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...6]{_id, title, "slug": slug.current, summary, category, startDate, endDate, technologies, repoUrl, demoUrl, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "leadership": *[_type == "leadership"] | order(coalesce(order, 9999) asc, startDate desc)[0...4]{_id, role, organization, type, location, startDate, endDate, description, highlights, url, "logo": logo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "activities": *[_type == "activity" && defined(image.asset)] | order(coalesce(order, 9999) asc, date desc)[0...3]{_id, title, organization, role, date, "image": image{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}},\n  "results": *[_type == "education" && defined(result)] | order(coalesce(order, 9999) asc)[0...3]{degree, result},\n  "journey": *[_type in ["education", "leadership", "experience"] && defined(startDate)] | order(startDate asc){_id, _type, "title": coalesce(role, degree), "org": coalesce(organization, institution), startDate},\n  "counts": {\n    "projects": count(*[_type == "project"]),\n    "roles": count(*[_type in ["leadership", "experience"]]),\n    "activities": count(*[_type in ["activity", "talk"]]),\n    "research": count(*[_type == "research"])\n  }\n}': HomeQueryResult;
     '*[_type == "education"] | order(coalesce(order, 9999) asc, startDate desc){_id, degree, field, institution, location, startDate, endDate, expected, result, description, highlights, "logo": logo{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}}': EducationQueryResult;
     '*[_type == "research"] | order(coalesce(order, 9999) asc, startDate desc){_id, title, "slug": slug.current, summary, status, startDate, endDate, technologies, keyResults, "coverImage": coverImage{alt, "url": asset->url, "lqip": asset->metadata.lqip, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}}': ResearchListQueryResult;
     '*[_type == "research" && defined(slug.current)].slug.current': ResearchSlugsQueryResult;

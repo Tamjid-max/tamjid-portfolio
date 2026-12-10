@@ -79,6 +79,19 @@ const profile = defineType({
     defineField({ name: "affiliation", type: "string", group: "basics" }),
     defineField({ name: "location", type: "string", group: "basics" }),
     { ...imageField("photo", "Profile photo"), group: "basics" },
+    {
+      ...imageField("heroPortrait", "Hero portrait (cut-out)"),
+      group: "basics",
+      description: "Optional. A PNG of you with a transparent background — the home page turns it into the animated dot portrait. Without it, the profile photo is used with a soft fade.",
+    },
+    defineField({
+      name: "tagline",
+      title: "Tagline",
+      type: "string",
+      group: "basics",
+      description: 'Small line above your name on the home page, e.g. "Engineer · Researcher · Designer".',
+      validation: (r) => r.max(60),
+    }),
     { ...fileField("cv", "CV (PDF)"), group: "basics" },
     defineField({
       name: "shortBio",

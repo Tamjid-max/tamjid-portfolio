@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { allNav, primaryNav, secondaryNav } from "@/lib/nav";
+import { ThemeToggle } from "./ThemeToggle";
 
-const isActive = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
+const isActive = (path: string, href: string) =>
+  path === href || path.startsWith(`${href}/`);
 
 export function Header({ name }: { name: string }) {
   const path = usePathname();
@@ -29,7 +31,8 @@ export function Header({ name }: { name: string }) {
       }
     };
     const onClick = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
+      if (moreRef.current && !moreRef.current.contains(e.target as Node))
+        setMoreOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -51,20 +54,42 @@ export function Header({ name }: { name: string }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/85 backdrop-blur-md">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-surface focus:px-3 focus:py-2">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-surface focus:px-3 focus:py-2"
+      >
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="group relative font-serif text-xl tracking-tight text-ink">
+        <Link
+          href="/"
+          className="group relative font-serif text-xl tracking-tight text-ink"
+        >
           {name}
-          <svg aria-hidden viewBox="0 0 120 8" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2 w-full text-accent/60 transition-colors group-hover:text-peach">
-            <path d="M1 5c20-4 40-4 60-1s40 2 58-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <svg
+            aria-hidden
+            viewBox="0 0 120 8"
+            preserveAspectRatio="none"
+            className="absolute -bottom-1.5 left-0 h-2 w-full text-accent/60 transition-colors group-hover:text-peach"
+          >
+            <path
+              d="M1 5c20-4 40-4 60-1s40 2 58-2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           </svg>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {primaryNav.map((l) => (
-            <Link key={l.href} href={l.href} className={linkClass(l.href)} aria-current={isActive(path, l.href) ? "page" : undefined}>
+            <Link
+              key={l.href}
+              href={l.href}
+              className={linkClass(l.href)}
+              aria-current={isActive(path, l.href) ? "page" : undefined}
+            >
               {l.label}
             </Link>
           ))}
@@ -79,12 +104,26 @@ export function Header({ name }: { name: string }) {
               }`}
             >
               More
-              <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}>
-                <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <svg
+                aria-hidden
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}
+              >
+                <path
+                  d="M1 3l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                />
               </svg>
             </button>
             {moreOpen && (
-              <ul id="more-menu" className="absolute right-0 mt-2 w-56 rounded-md border border-line bg-surface p-1.5 shadow-lg shadow-black/5">
+              <ul
+                id="more-menu"
+                className="absolute right-0 mt-2 w-56 rounded-md border border-line bg-surface p-1.5 shadow-lg shadow-black/5"
+              >
                 {secondaryNav.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -105,28 +144,44 @@ export function Header({ name }: { name: string }) {
           >
             Contact
           </Link>
+          <ThemeToggle className="ml-2" />
         </nav>
 
-        <button
-          type="button"
-          className="-mr-2 p-2 text-ink lg:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <svg aria-hidden width="22" height="22" viewBox="0 0 22 22">
-            {menuOpen ? (
-              <path d="M5 5l12 12M17 5L5 17" stroke="currentColor" strokeWidth="1.6" />
-            ) : (
-              <path d="M3 7h16M3 15h16" stroke="currentColor" strokeWidth="1.6" />
-            )}
-          </svg>
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="-mr-2 p-2 text-ink"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <svg aria-hidden width="22" height="22" viewBox="0 0 22 22">
+              {menuOpen ? (
+                <path
+                  d="M5 5l12 12M17 5L5 17"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              ) : (
+                <path
+                  d="M3 7h16M3 15h16"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-5 pb-10 lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-5 pb-10 lg:hidden"
+        >
           <ul className="divide-y divide-line">
             {allNav.map((l) => (
               <li key={l.href}>

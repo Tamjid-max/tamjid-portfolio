@@ -11,17 +11,16 @@
   --peach: #f2a27c;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1220;
-    --surface: #171b2e;
-    --ink: #eceefa;
-    --muted: #9ba2bf;
-    --line: #272c47;
-    --accent: #a5b4f7;
-    --accent-soft: #1c2244;
-    --peach: #f2a27c;
-  }
+:root[data-theme="dark"] {
+  --bg: #0f1220;
+  --surface: #171b2e;
+  --ink: #eceefa;
+  --muted: #9ba2bf;
+  --line: #272c47;
+  --accent: #a5b4f7;
+  --accent-soft: #1c2244;
+  --peach: #f2a27c;
+  color-scheme: dark;
 }
 
 @theme inline {

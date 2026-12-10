@@ -38,9 +38,15 @@ export const viewport: Viewport = {
   ],
 };
 
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${code.variable} ${display.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${code.variable} ${display.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Sets the theme before first paint: saved choice, else the device setting. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );

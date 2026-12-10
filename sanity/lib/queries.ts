@@ -13,6 +13,7 @@ export const profileQuery = defineQuery(`*[_type == "profile"][0]{
   "email": select(showEmail == true => email, null),
   socialLinks[]{platform, url},
   "photo": photo${IMG},
+  "heroPortrait": heroPortrait${IMG}, tagline,
   "cvUrl": cv.${FILE}
 }`);
 
@@ -23,11 +24,21 @@ const TIMELINE = `_id, role, organization, type, location, startDate, endDate, d
 const ACHIEVEMENT = `_id, title, issuer, date, category, description, url, "image": image${IMG}`;
 
 export const homeQuery = defineQuery(`{
-  "research": *[_type == "research"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{${RESEARCH_CARD}},
-  "projects": *[_type == "project"] | order(featured desc, coalesce(order, 9999) asc, startDate desc)[0...3]{${PROJECT_CARD}},
-  "publications": *[_type == "publication"] | order(featured desc, year desc)[0...3]{${PUBLICATION}},
-  "achievements": *[_type == "achievement"] | order(featured desc, date desc)[0...4]{${ACHIEVEMENT}},
-  "education": *[_type == "education"] | ${ORDER}, startDate desc)[0]{degree, field, institution, endDate, expected}
+  "research": *[_type == "research"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...3]{${RESEARCH_CARD}},
+  "publications": *[_type == "publication"] | order(coalesce(featured, false) desc, year desc)[0...3]{${PUBLICATION}},
+  "achievements": *[_type == "achievement"] | order(coalesce(featured, false) desc, date desc)[0...4]{${ACHIEVEMENT}},
+  "education": *[_type == "education"] | ${ORDER}, startDate desc)[0]{degree, field, institution, endDate, expected},
+  "projects": *[_type == "project"] | order(coalesce(featured, false) desc, coalesce(order, 9999) asc, startDate desc)[0...6]{${PROJECT_CARD}},
+  "leadership": *[_type == "leadership"] | ${ORDER}, startDate desc)[0...4]{${TIMELINE}},
+  "activities": *[_type == "activity" && defined(image.asset)] | order(coalesce(order, 9999) asc, date desc)[0...3]{_id, title, organization, role, date, "image": image${IMG}},
+  "results": *[_type == "education" && defined(result)] | ${ORDER})[0...3]{degree, result},
+  "journey": *[_type in ["education", "leadership", "experience"] && defined(startDate)] | order(startDate asc){_id, _type, "title": coalesce(role, degree), "org": coalesce(organization, institution), startDate},
+  "counts": {
+    "projects": count(*[_type == "project"]),
+    "roles": count(*[_type in ["leadership", "experience"]]),
+    "activities": count(*[_type in ["activity", "talk"]]),
+    "research": count(*[_type == "research"])
+  }
 }`);
 
 export const educationQuery = defineQuery(`*[_type == "education"] | ${ORDER}, startDate desc){_id, degree, field, institution, location, startDate, endDate, expected, result, description, highlights, "logo": logo${IMG}}`);

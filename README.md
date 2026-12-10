@@ -25,7 +25,7 @@ Personal portfolio of Tamjid Tahmid (B.Sc. EEE, Ahsanullah University of Science
 
 ## Using the admin (`/admin`)
 
-- **Sign in** with the account that owns the Sanity project (GitHub). To give someone else access, invite them at sanity.io/manage → project → Members.
+- **Sign in** with Google (tamjidtahmid711@gmail.com, Administrator) or the original GitHub owner account. To give someone else access, invite them at sanity.io/manage → project → Members.
 - **Dashboard** shows how many published and draft items each section has, the number of contact messages, and recently edited items. Use "+ Add new" to create content.
 - **Content** has one list per section. Open an item, edit it, then click **Publish**. Use the ⋯ menu for **Unpublish**, **Duplicate** or **Delete** (delete asks for confirmation).
 - **Profile & biography** holds the photo, CV (PDF), bio, research interests, social links and whether your e-mail is shown publicly (off by default).
@@ -33,6 +33,16 @@ Personal portfolio of Tamjid Tahmid (B.Sc. EEE, Ahsanullah University of Science
 - **Featured** and **Order** fields control what appears on the home page and the sort order.
 - **Inbox** lists messages sent through the contact form. They are stored privately and are not readable through the public API.
 - Required fields and invalid links or dates are flagged before you can publish.
+- **AI Assistant** (top menu): type a request in English or Bangla, optionally attach an image/PDF. It shows exactly what it will change; nothing is saved until you click **Apply changes**. Needs `GEMINI_API_KEY` (free, see below).
+- **Undo / Redo** (top menu): every AI change is listed with an **Undo** button (and **Redo** after undoing). Hand edits: open the item → clock icon → pick a version → **Restore**.
+- **Media** (top menu): every image, logo and PDF in one place — upload, search, tag, see where a file is used, delete unused ones. To replace a photo, open the item and choose **Replace** on the image field.
+
+### Turning on the AI Assistant (free)
+1. Go to https://aistudio.google.com/apikey, sign in with Google and click **Create API key** (free tier, no card).
+2. In Vercel: project **tamjid-portfolio** → Settings → Environment Variables → add `GEMINI_API_KEY` (Production) with that key → Save.
+3. Vercel → Deployments → ⋯ on the latest → **Redeploy**. Optional: `GEMINI_MODEL` to pick another Gemini model.
+
+The free tier is rate-limited and Google may use free-tier prompts to improve its models; only your public portfolio content is sent.
 
 ## Local development
 
@@ -55,6 +65,8 @@ Other scripts: `npm run build`, `npm run lint`, `npm run typecheck`, `npm run ty
 | `SANITY_API_READ_TOKEN` | **server only** | Viewer token used for draft previews |
 | `SANITY_API_WRITE_TOKEN` | **server only** | Editor token used to store contact messages (and by `npm run seed`) |
 | `SANITY_REVALIDATE_SECRET` | **server only** | Shared secret that verifies the publish webhook |
+| `GEMINI_API_KEY` | **server only** | Google Gemini key for the admin AI Assistant (free tier) |
+| `GEMINI_MODEL` | server only, optional | Gemini model name (default `gemini-2.5-flash`) |
 
 Create tokens at sanity.io/manage → API → Tokens. Never commit `.env.local` (it is git-ignored).
 

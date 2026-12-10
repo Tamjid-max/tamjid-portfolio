@@ -17,6 +17,13 @@ const TYPES: [string, string][] = [
   ["activity", "Activities"],
   ["talk", "Talks & workshops"],
 ];
+const START = [
+  { icon: "✨", title: "AI Assistant", text: "Type what to change (English or Bangla). Preview, then apply.", href: "/admin/assistant" },
+  { icon: "📝", title: "Edit content", text: "Every section of the website, grouped like the site.", href: "/admin/structure" },
+  { icon: "🖼️", title: "Media library", text: "All photos, logos and PDFs. Upload, search, replace or delete.", href: "/admin/media" },
+  { icon: "↩️", title: "Undo / Redo", text: "Take back any AI change, or apply it again.", href: "/admin/history" },
+  { icon: "🌐", title: "Open website", text: "See the live site in a new tab.", href: "/", external: true },
+];
 const LABEL: Record<string, string> = { ...Object.fromEntries(TYPES), profile: "Profile", siteSettings: "Settings" };
 
 type Stats = {
@@ -70,6 +77,17 @@ export function Dashboard() {
         seconds. Changes you have not published are saved automatically as private drafts.
       </p>
 
+      <h2 style={{ fontSize: 18, marginTop: 28 }}>Start here</h2>
+      <Grid min={190}>
+        {START.map((s) => (
+          <a key={s.href} href={s.href} target={s.external ? "_blank" : undefined} rel="noreferrer" style={{ ...card, display: "block", color: fg, textDecoration: "none" }}>
+            <div style={{ fontSize: 24 }}>{s.icon}</div>
+            <div style={{ fontWeight: 700, marginTop: 8 }}>{s.title}</div>
+            <div style={{ color: muted, fontSize: 13, marginTop: 4, lineHeight: 1.5 }}>{s.text}</div>
+          </a>
+        ))}
+      </Grid>
+
       {error && <p style={{ ...card, borderColor: "#e5484d", color: "#e5484d" }}>Could not load statistics: {error}</p>}
 
       <Grid min={220}>
@@ -119,16 +137,21 @@ export function Dashboard() {
         <b>Quick help</b>
         <ul style={{ margin: "8px 0 0", paddingLeft: 20 }}>
           <li>
-            <b>Content</b> (top menu) lists every section of the website.
+            <b>Edit by hand:</b> Content → pick a section → edit → <b>Publish</b>. The website updates within seconds.
           </li>
           <li>
-            <b>Preview</b> shows the website including your unpublished drafts.
+            <b>Change a photo or logo:</b> open the item, hover the image and choose <b>Replace</b> (pick from Media or upload). Old files stay in the
+            Media library until you delete them there.
           </li>
           <li>
-            In any item, the <b>⋯</b> menu next to Publish lets you <b>Unpublish</b>, <b>Duplicate</b> or <b>Delete</b> (you will be asked to confirm).
+            <b>Made a mistake by hand?</b> Open the item → clock icon (top right) → pick an earlier version → <b>Restore</b>. AI changes: use{" "}
+            <b>Undo / Redo</b>.
           </li>
           <li>
-            Upload your CV and photo under <b>Profile &amp; biography</b>. Contact-form messages arrive in <b>Inbox</b>.
+            <b>Order on the website:</b> lower “Display order” numbers come first. Your CV and photos live in <b>About me</b>.
+          </li>
+          <li>
+            <b>Preview</b> shows the website with unpublished drafts. Contact-form messages arrive in <b>Inbox</b>.
           </li>
         </ul>
       </div>

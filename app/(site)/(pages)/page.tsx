@@ -251,19 +251,29 @@ export default async function HomePage() {
         </Section>
       ) : null}
 
-      {/* Journey */}
-      {home?.journey?.length ? (
+      {/* Journey: education and leadership kept as separate tracks */}
+      {home?.eduJourney?.length || home?.roleJourney?.length ? (
         <Section n={++n} label="Journey" title="Started with circuits. Kept asking why.">
-          <ol className="relative grid gap-6 border-l border-line pl-6 sm:grid-cols-2 sm:border-l-0 sm:pl-0 lg:grid-cols-4">
-            {home.journey.map((j, i) => (
-              <Reveal key={j._id} delay={(i % 4) * 0.05} className="relative sm:border-t sm:border-line sm:pt-5">
-                <span aria-hidden className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full bg-peach sm:-top-[5px] sm:left-0" />
-                <p className="font-mono text-xs text-accent">{formatRange(j.startDate, j.endDate, j.expected)}</p>
-                <p className="mt-1.5 font-semibold leading-snug text-ink">{j.title}</p>
-                <p className="mt-0.5 text-sm text-muted">{j.org}</p>
-              </Reveal>
-            ))}
-          </ol>
+          {[
+            { label: "Education", items: home?.eduJourney || [] },
+            { label: "Leadership & activities", items: home?.roleJourney || [] },
+          ].map((track) =>
+            track.items.length ? (
+              <div key={track.label} className="mt-10 first:mt-0">
+                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-muted">{track.label}</h3>
+                <ol className="relative grid gap-6 border-l border-line pl-6 sm:grid-cols-2 sm:border-l-0 sm:pl-0 lg:grid-cols-4">
+                  {track.items.map((j, i) => (
+                    <Reveal key={j._id} delay={(i % 4) * 0.05} className="relative sm:border-t sm:border-line sm:pt-5">
+                      <span aria-hidden className="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full bg-peach sm:-top-[5px] sm:left-0" />
+                      <p className="font-mono text-xs text-accent">{formatRange(j.startDate, j.endDate, "expected" in j ? j.expected : null)}</p>
+                      <p className="mt-1.5 font-semibold leading-snug text-ink">{j.title}</p>
+                      {"org" in j && j.org && <p className="mt-0.5 text-sm text-muted">{j.org}</p>}
+                    </Reveal>
+                  ))}
+                </ol>
+              </div>
+            ) : null,
+          )}
         </Section>
       ) : null}
 

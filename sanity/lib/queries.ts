@@ -32,7 +32,8 @@ export const homeQuery = defineQuery(`{
   "leadership": *[_type == "leadership"] | ${ORDER}, startDate desc)[0...4]{${TIMELINE}},
   "activities": *[_type == "activity" && defined(image.asset)] | order(coalesce(order, 9999) asc, date desc)[0...3]{_id, title, organization, role, date, "image": image${IMG}},
   "results": *[_type == "education" && defined(result)] | ${ORDER})[0...3]{degree, result},
-  "journey": *[_type in ["education", "leadership", "experience"] && defined(startDate)] | order(startDate asc){_id, _type, "title": coalesce(role, institution), "org": coalesce(organization, degree), startDate, endDate, expected},
+  "eduJourney": *[_type == "education" && defined(startDate)] | order(startDate asc){_id, "title": institution, startDate, endDate, expected},
+  "roleJourney": *[_type in ["leadership", "experience"] && defined(startDate)] | order(startDate asc){_id, "title": role, "org": organization, startDate, endDate},
   "counts": {
     "projects": count(*[_type == "project"]),
     "roles": count(*[_type in ["leadership", "experience"]]),
